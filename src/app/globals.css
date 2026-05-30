@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg:           #FFFFFF;
+    --ink:          #0A0A0A;
+    --ink-muted:    #333333;
+    --sage:         #D81B60;
+    --sage-faint:   #F0A9C166;
+    --stone:        #D6D0C4;
+    --stone-dark:   #7A756D;
+    --cream:        #F5F0E6;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-body antialiased selection:bg-sage/20;
+  }
+
+  /* Custom scrollbar for webkit */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-canvas;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-stone-dark rounded-full;
+  }
+}
+
+@layer components {
+  .section-wrapper {
+    @apply max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20;
+  }
+
+  .section-label {
+    @apply text-[16px] sm:text-[18px] font-bold tracking-[0.15em] uppercase text-sage font-body;
+  }
+
+  .section-heading {
+    @apply font-display text-[46px] sm:text-[54px] lg:text-[60px] font-semibold text-ink tracking-tight leading-[1.05] inline-block bg-sage-faint px-3 py-1 mt-2;
+  }
+}
